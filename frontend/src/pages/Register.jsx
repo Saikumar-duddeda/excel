@@ -8,7 +8,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { toast } from 'sonner';
-import { BarChart3, User, Mail, Lock } from 'lucide-react';
+import { BarChart3, User, Mail, Lock, ArrowLeft } from 'lucide-react';
 
 const Register = () => {
   const [name, setName] = useState('');
@@ -35,16 +35,20 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-50 px-4">
-      <Card className="w-full max-w-md shadow-lg" data-testid="register-card">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 px-4">
+      <Card className="w-full max-w-md shadow-lg border-2 border-pink-200" data-testid="register-card">
         <CardHeader className="text-center">
+          <Link to="/" className="inline-flex items-center justify-center text-pink-600 hover:text-pink-700 mb-4" data-testid="back-home-link">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Home
+          </Link>
           <div className="flex justify-center mb-4">
-            <div className="p-3 bg-blue-100 rounded-full">
-              <BarChart3 className="h-10 w-10 text-blue-600" />
+            <div className="p-3 bg-gradient-to-br from-pink-100 to-purple-100 rounded-full">
+              <BarChart3 className="h-10 w-10 text-pink-600" />
             </div>
           </div>
           <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
-          <CardDescription>Get started with Excel Analytics Platform</CardDescription>
+          <CardDescription>Get started with Excel Analytics Portal</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -59,7 +63,7 @@ const Register = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="pl-10"
+                  className="pl-10 border-pink-200 focus:border-pink-400"
                   data-testid="register-name-input"
                 />
               </div>
@@ -75,7 +79,7 @@ const Register = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="pl-10"
+                  className="pl-10 border-pink-200 focus:border-pink-400"
                   data-testid="register-email-input"
                 />
               </div>
@@ -91,14 +95,14 @@ const Register = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="pl-10"
+                  className="pl-10 border-pink-200 focus:border-pink-400"
                   data-testid="register-password-input"
                 />
               </div>
             </div>
             <Button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700"
+              className="w-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700"
               disabled={loading}
               data-testid="register-submit-button"
             >
@@ -107,7 +111,7 @@ const Register = () => {
           </form>
           <div className="mt-4 text-center text-sm text-gray-600">
             Already have an account?{' '}
-            <Link to="/login" className="text-blue-600 hover:underline font-medium" data-testid="register-login-link">
+            <Link to="/login" className="text-pink-600 hover:underline font-medium" data-testid="register-login-link">
               Sign in
             </Link>
           </div>

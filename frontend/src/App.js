@@ -5,7 +5,9 @@ import { store } from './store/store';
 import { setUser } from './store/authSlice';
 import { Toaster } from './components/ui/sonner';
 import api from './utils/api';
+import Home from './pages/Home';
 import Login from './pages/Login';
+import AdminLogin from './pages/AdminLogin';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Analytics from './pages/Analytics';
@@ -27,9 +29,10 @@ const AppContent = () => {
   return (
     <>
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={isAuthenticated ? <Navigate to="/dashboard" /> : <Login />} />
+        <Route path="/admin-login" element={isAuthenticated ? <Navigate to="/admin" /> : <AdminLogin />} />
         <Route path="/register" element={isAuthenticated ? <Navigate to="/dashboard" /> : <Register />} />
-        <Route path="/" element={<Navigate to={isAuthenticated ? "/dashboard" : "/login"} />} />
         <Route
           path="/dashboard"
           element={
