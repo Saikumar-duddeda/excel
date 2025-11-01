@@ -105,7 +105,7 @@ const Dashboard = () => {
               <Button
                 onClick={handleUpload}
                 disabled={!selectedFile || uploading}
-                className="bg-blue-600 hover:bg-blue-700"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 data-testid="upload-button"
               >
                 {uploading ? 'Uploading...' : 'Upload'}
