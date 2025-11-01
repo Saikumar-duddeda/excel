@@ -11,6 +11,7 @@ from routes.admin import get_admin_router
 from utils.auth import hash_password
 from datetime import datetime, timezone
 import uuid
+import uvicorn
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -66,7 +67,8 @@ async def startup_event():
     logger.info(f"Uploads directory: {uploads_dir}")
     
     # Seed admin user if not exists
-    admin_email = "adminbro@gmail.com"
+    admin_email = os.environ.get("ADMIN_EMAIL", "adminbro@gmail.com")
+    admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
     existing_admin = await db.users.find_one({"email": admin_email})
     
     if not existing_admin:
@@ -74,7 +76,7 @@ async def startup_event():
             "id": str(uuid.uuid4()),
             "name": "Admin",
             "email": admin_email,
-            "password_hash": hash_password("admin123"),
+            "password_hash": hash_password(admin_password),
             "role": "admin",
             "is_blocked": False,
             "created_at": datetime.now(timezone.utc).isoformat(),
@@ -89,3 +91,7 @@ async def startup_event():
 async def shutdown_db_client():
     client.close()
     logger.info("Application shutdown complete")
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
