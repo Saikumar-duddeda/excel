@@ -84,7 +84,7 @@ const Dashboard = () => {
           <p className="text-gray-700">Upload and manage your Excel files for analytics</p>
         </div>
 
-        <Card className="mb-8 border-2 border-dashed border-blue-300 bg-blue-50/50" data-testid="upload-card">
+        <Card className="mb-8 border-2 border-dashed border-purple-300 bg-gradient-to-br from-purple-50 to-pink-50 shadow-lg" data-testid="upload-card">
           <CardHeader>
             <CardTitle className="flex items-center">
               <Upload className="h-5 w-5 mr-2 text-blue-600" />
